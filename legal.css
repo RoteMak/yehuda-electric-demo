@@ -1,0 +1,259 @@
+/* ===== Legal footer, accessibility & privacy modals, GA4 cookie notice ===== */
+/* Theme tokens are set per site in a small :root override (see index.html / styles.css). */
+:root {
+  --lg-surface: #FFFFFF;
+  --lg-bg: #FCF9F4;
+  --lg-ink: #1D2B2F;
+  --lg-muted: #526166;
+  --lg-primary: #1F4E5A;
+  --lg-primary-dark: #163A44;
+  --lg-accent: #C46D52;
+  --lg-soft: #E5EFF1;
+  --lg-border: rgba(31, 78, 90, 0.16);
+  --lg-display: 'Frank Ruhl Libre', Georgia, serif;
+  --lg-body: 'Heebo', system-ui, -apple-system, sans-serif;
+  --lg-mobile-bar: 0px;
+  --lg-radius: 22px;
+}
+
+/* Footer legal links (footer is dark on all three sites) */
+.legal-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.82rem;
+  width: 100%;
+}
+.site-footer .footer-inner > .legal-footer-links { margin-top: 4px; }
+.legal-footer-links button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 4px 2px;
+  margin: 0;
+  font: inherit;
+  color: rgba(255, 255, 255, 0.74);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.28);
+  text-underline-offset: 4px;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+.legal-footer-links button:hover { color: #FFFFFF; text-decoration-color: var(--lg-accent); }
+.legal-footer-links button:focus-visible { outline: 2px solid var(--lg-accent); outline-offset: 3px; border-radius: 4px; }
+.legal-footer-sep { color: rgba(255, 255, 255, 0.3); user-select: none; }
+.legal-footer-links.legal-center { justify-content: center; }
+
+/* Modal */
+.lg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 18, 22, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity .22s ease;
+}
+.lg-overlay[hidden] { display: none; }
+.lg-overlay.is-open { opacity: 1; }
+.lg-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  max-height: min(86vh, 860px);
+  display: flex;
+  flex-direction: column;
+  background: var(--lg-surface);
+  color: var(--lg-ink);
+  border-radius: var(--lg-radius);
+  box-shadow: 0 30px 80px rgba(8, 14, 18, 0.35);
+  overflow: hidden;
+  direction: rtl;
+  text-align: right;
+  font-family: var(--lg-body);
+  transform: translateY(14px) scale(.985);
+  transition: transform .24s ease;
+  outline: none;
+}
+.lg-overlay.is-open .lg-dialog { transform: none; }
+.lg-dialog::before {
+  content: "";
+  display: block;
+  height: 5px;
+  flex: 0 0 auto;
+  background: linear-gradient(90deg, var(--lg-primary), var(--lg-accent));
+}
+.lg-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 28px 16px;
+  border-bottom: 1px solid var(--lg-border);
+  background: var(--lg-bg);
+}
+.lg-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--lg-accent);
+  margin-bottom: 4px;
+}
+.lg-title {
+  margin: 0;
+  font-family: var(--lg-display);
+  font-weight: 700;
+  font-size: 1.65rem;
+  line-height: 1.25;
+  color: var(--lg-primary-dark);
+}
+.lg-close {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--lg-border);
+  background: var(--lg-surface);
+  color: var(--lg-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.lg-close:hover { background: var(--lg-soft); }
+.lg-close:focus-visible { outline: 3px solid var(--lg-accent); outline-offset: 2px; }
+.lg-body {
+  padding: 22px 28px 26px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--lg-ink);
+}
+.lg-body h3 {
+  margin: 22px 0 6px;
+  font-family: var(--lg-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--lg-primary);
+}
+.lg-body h3:first-child { margin-top: 0; }
+.lg-body p { margin: 0 0 10px; }
+.lg-body ul { margin: 4px 0 10px; padding: 0 20px 0 0; }
+.lg-body li { margin: 0 0 5px; }
+.lg-body li::marker { color: var(--lg-accent); }
+.lg-body a { color: var(--lg-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.lg-body a:focus-visible { outline: 2px solid var(--lg-accent); outline-offset: 2px; }
+.lg-lead { color: var(--lg-muted); }
+.lg-contact {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--lg-soft);
+  border: 1px solid var(--lg-border);
+  display: grid;
+  gap: 6px;
+}
+.lg-contact div { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.lg-contact strong { color: var(--lg-primary-dark); font-weight: 600; }
+.lg-updated { margin-top: 16px !important; font-size: 0.8rem; color: var(--lg-muted); }
+.lg-foot {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 14px 28px;
+  border-top: 1px solid var(--lg-border);
+  background: var(--lg-bg);
+}
+.lg-btn {
+  appearance: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-family: var(--lg-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.lg-btn:focus-visible { outline: 3px solid var(--lg-accent); outline-offset: 2px; }
+.lg-btn-primary { background: var(--lg-primary); color: #FFFFFF; }
+.lg-btn-primary:hover { background: var(--lg-primary-dark); }
+.lg-btn-ghost { background: transparent; color: var(--lg-primary); border-color: var(--lg-border); }
+.lg-btn-ghost:hover { background: var(--lg-soft); }
+html.lg-lock, html.lg-lock body { overflow: hidden !important; }
+
+@media (max-width: 767px) {
+  .lg-overlay {
+    align-items: flex-end;
+    padding: 12px 10px calc(var(--lg-mobile-bar) + 10px + env(safe-area-inset-bottom, 0px));
+  }
+  .lg-dialog {
+    max-height: calc(100dvh - var(--lg-mobile-bar) - 34px - env(safe-area-inset-bottom, 0px));
+    border-radius: 20px;
+  }
+  .lg-head { padding: 16px 18px 12px; }
+  .lg-title { font-size: 1.4rem; }
+  .lg-body { padding: 16px 18px 20px; font-size: 0.93rem; }
+  .lg-foot { padding: 12px 18px; }
+  .lg-foot .lg-btn { width: 100%; }
+}
+
+/* Cookie notice (only rendered when a GA4 ID is configured) */
+.lg-cookie {
+  position: fixed;
+  z-index: 900;
+  bottom: 20px;
+  right: 20px;
+  width: min(420px, calc(100vw - 40px));
+  background: var(--lg-surface);
+  color: var(--lg-ink);
+  border: 1px solid var(--lg-border);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(8, 14, 18, 0.22);
+  padding: 16px 18px;
+  direction: rtl;
+  text-align: right;
+  font-family: var(--lg-body);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  animation: lgCookieIn .35s ease both;
+}
+@keyframes lgCookieIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.lg-cookie p { margin: 0 0 12px; }
+.lg-cookie button.lg-link {
+  appearance: none; background: none; border: 0; padding: 0; font: inherit;
+  color: var(--lg-primary); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.lg-cookie-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.lg-cookie-actions .lg-btn { padding: 8px 18px; font-size: 0.88rem; }
+@media (max-width: 767px) {
+  .lg-cookie {
+    right: 10px;
+    left: 10px;
+    width: auto;
+    bottom: calc(var(--lg-mobile-bar) + 10px + env(safe-area-inset-bottom, 0px));
+    padding: 14px;
+  }
+}
+@media (max-width: 767px) { :root { --lg-mobile-bar: 72px; } }
+@media (prefers-reduced-motion: reduce) {
+  .lg-overlay, .lg-dialog, .lg-cookie { transition: none; animation: none; }
+}
+
+/* Keep legal links on their own full-width row even when the footer becomes a row on desktop */
+.site-footer .footer-inner { flex-wrap: wrap; }
+.site-footer .footer-inner > .legal-footer-links { flex: 0 0 100%; width: 100%; }

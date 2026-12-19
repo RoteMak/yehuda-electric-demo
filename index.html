@@ -39,6 +39,8 @@
     "areaServed": ["נס ציונה", "רחובות", "יבנה", "ראשון לציון", "חולון", "מזכרת בתיה", "מודיעין", "רמלה", "לוד"]
   }
   </script>
+  <link rel="stylesheet" href="legal.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F1C28'/%3E%3Cpath d='M36 8 18 36h12l-4 20 20-30H34z' fill='%23DF8A4B'/%3E%3C/svg%3E" />
 </head>
 <body>
 
@@ -689,5 +691,13 @@
       updatePreview();
     })();
   </script>
+  <!-- ===== Legal (accessibility statement + privacy policy) & Google Analytics 4 ===== -->
+  <script>
+    // GA4 plug-and-play: leave ga4MeasurementId empty ('') to keep analytics fully OFF.
+    // To enable Google Analytics, insert the client's Measurement ID, e.g. 'G-XXXXXXXXXX'.
+    window.SITE_ANALYTICS = { ga4MeasurementId: '' };
+    window.SITE_LEGAL = { key: 'yehuda-electric', name: 'יהודה ב.א חשמלאי', shortName: 'יהודה', address: 'כצנלסון 14, נס ציונה', phone: '054-613-5313', tel: '0546135313', wa: '972546135313', footerAnchor: '.footer-bottom' };
+  </script>
+  <script src="legal.js" defer></script>
 </body>
 </html>
